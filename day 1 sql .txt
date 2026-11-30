@@ -1,0 +1,72 @@
+create database university_db;
+use university_db;
+
+create table Department(
+dept_id int primary key, 
+dept_name varchar(50) unique not null,
+hod varchar(50)
+);
+
+create table Students (
+student_id  int primary key , 
+student_name varchar (50) not null , 
+gender enum('Male','Female') , 
+city varchar(50),
+dept_id int , 
+admission_year int,
+foreign key (dept_id) references Department(dept_id));
+
+create table Courses (
+course_id int primary key , 
+course_name varchar(50),
+credits int check(credits between 2 and 6 )
+);
+
+create table Enrollment(
+enroll_id int primary key,
+student_id int, 
+course_id int , 
+marks int check( marks between 0 and 100 ), 
+foreign key (student_id) references Students(student_id),
+foreign key (course_id) references Courses(course_id)
+);
+
+insert into Department values 
+(1, 'Computer Engineering', 'Dr. Powar'),
+(2, 'Information Technology', 'Dr. Patil'),
+(3, 'Mechanical Engineering', 'Dr. Shinde'),
+(4, 'Civil Engineering', 'Dr. Jadhav'),
+(5, 'Electronics Engineering', 'Dr. Kadam'),
+(6, 'Electrical Engineering', 'Dr. More'),
+(7, 'Artificial Intelligence', 'Dr. Desai'),
+(8, 'Data Science', 'Dr. Kulkarni'),
+(9, 'Che Courses VALUESmical Engineering', 'Dr. Pawar'),
+(10, 'Automobile Engineering' ,'Dr.Gupta');
+
+
+INSERT INTO Students VALUES
+(1,'Rahul Sharma','Male','Mumbai',1,2024),
+(2,'Priya Patil','Female','Pune',2,2024),
+(3,'Amit Pawar','Male','Thane',3,2023),
+(4,'Sneha Powar','Female','Navi Mumbai',4,2024),
+(5,'Rohit Jadhav','Male','Nashik',5,2023),
+(6,'Pooja Kadam','Female','Panvel',6,2024),
+(7,'Akash Shinde','Male','Nagpur',7,2022);
+
+INSERT INTO Courses VALUES
+(1,'DBMS',4),
+(2,'Java',5),
+(3,'Python',4),
+(4,'Web Technology',3),
+(5,'Data Structures',5),
+(6,'Computer Networks',4),
+(7,'Software Engineering',3);
+
+INSERT INTO Enrollment VALUES
+(1,1,1,85),
+(2,2,2,78),
+(3,3,3,90),
+(4,4,4,65),
+(5,5,5,88),
+(6,6,6,72),
+(7,7,7,95);
